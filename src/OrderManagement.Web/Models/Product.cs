@@ -16,6 +16,11 @@ public class Product
     [Display(Name = "Categoria")]
     public string Category { get; set; } = string.Empty;
 
+    [Required(ErrorMessage = "La marca e' obbligatoria.")]
+    [StringLength(50, ErrorMessage = "La marca non puo' superare i 50 caratteri.")]
+    [Display(Name = "Marca")]
+    public string Brand { get; set; } = string.Empty;
+
     [Range(0.01, 99999, ErrorMessage = "Il prezzo deve essere maggiore di zero.")]
     [Display(Name = "Prezzo")]
     [DataType(DataType.Currency)]
